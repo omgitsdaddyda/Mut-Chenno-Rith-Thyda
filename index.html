@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mut Chenno & Rith Thyda Wedding</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;700&family=Moul&family=Moulpali&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --teal-royal: #004d4d;
+            --gold-glow: #F9E076;
+            --gold-dark: #D4AF37;
+            --sand-neutral: #f4f1ea;
+        }
+        * { box-sizing: border-box; }
+        body, html {
+            margin: 0; padding: 0;
+            font-family: 'Kantumruy Pro', sans-serif;
+            background-color: var(--sand-neutral);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 1s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @keyframes goldPulse {
+            0%   { filter: drop-shadow(0 0 2px rgba(249,224,118,0.4)); }
+            50%  { filter: drop-shadow(0 0 10px rgba(249,224,118,0.8)); }
+            100% { filter: drop-shadow(0 0 2px rgba(249,224,118,0.4)); }
+        }
+
+        .parallax-bg { background-size: cover; background-position: center; }
+
+        .ethereal-card {
+            position: relative; text-align: center; color: white;
+            padding: 80px 60px;
+            background: rgba(0,40,40,0.5);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border: 2px solid var(--gold-dark);
+            max-width: 800px; width: 90%;
+            margin: 40px auto;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+        }
+        .ethereal-card::after {
+            content:''; position:absolute;
+            top:20px; left:20px; right:20px; bottom:20px;
+            border:1px solid rgba(249,224,118,0.3); pointer-events:none;
+        }
+        .kbach-divider {
+            width:220px; height:45px; margin:30px auto;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 40" fill="%23F9E076"><path d="M100 5 C110 25 140 25 150 10 C135 35 110 35 100 40 C90 35 65 35 50 10 C60 25 90 25 100 5 Z M40 20 Q 50 5 65 20 Q 50 35 40 20 M160 20 Q 150 5 135 20 Q 150 35 160 20"/></svg>');
+            background-repeat:no-repeat; background-position:center;
+            animation:goldPulse 3s infinite ease-in-out;
+        }
+        .kbach-corner { position:absolute; width:100px; height:100px; background-size:contain; background-repeat:no-repeat; z-index:5; }
+        .tl-k { top:-10px; left:-10px; background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="%23F9E076"><path d="M0 0 L100 0 C 85 5 75 15 70 30 C 65 45 60 45 50 40 C 55 55 50 70 30 80 C 15 85 5 95 0 100 Z"/></svg>'); }
+        .br-k { bottom:-10px; right:-10px; transform:rotate(180deg); background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="%23F9E076"><path d="M0 0 L100 0 C 85 5 75 15 70 30 C 65 45 60 45 50 40 C 55 55 50 70 30 80 C 15 85 5 95 0 100 Z"/></svg>'); }
+
+        section { min-height:100vh; width:100%; display:flex; align-items:center; justify-content:center; position:relative; }
+
+        #part1 {
+            background-image: linear-gradient(rgba(0,30,30,0.4),rgba(0,30,30,0.4)),
+                url('https://i.ibb.co/BkbmQ4R/138A5721.jpg');
+        }
+
+        .lang-switch {
+            position:fixed; top:20px; right:20px; z-index:1000;
+            display:flex; background:rgba(255,255,255,0.9); padding:4px;
+            border-radius:25px; border:1px solid var(--gold-dark);
+            box-shadow:0 4px 15px rgba(0,0,0,0.3);
+        }
+        .lang-btn { border:none; background:none; padding:8px 16px; cursor:pointer; border-radius:20px; font-weight:bold; font-size:13px; transition:0.4s; color:var(--teal-royal); }
+        .lang-btn.active { background:var(--teal-royal); color:white; }
+
+        .khmer  { display:block; line-height:1.8; }
+        .english{ display:none; font-family:'Playfair Display',serif; line-height:1.6; }
+
+        /* Split */
+        .split-container { display:flex; width:100%; min-height:100vh; flex-wrap:wrap; }
+        .image-side {
+            flex:1; min-width:40%;
+            background-image:url('https://i.ibb.co/d0pSt6Gt/138A5763.jpg');
+            background-size:cover; background-position:center;
+        }
+        .text-side {
+            flex:1.2; min-width:350px;
+            display:flex; align-items:flex-start; justify-content:center;
+            background-color:var(--teal-royal);
+            padding:60px 40px;
+        }
+        .content-card-merged {
+            width:100%; max-width:650px; color:white; text-align:center;
+            border:2px solid var(--gold-dark);
+            padding:60px 50px; position:relative; background:rgba(0,0,0,0.2);
+        }
+
+        .day-badge {
+            display:inline-block;
+            background:linear-gradient(135deg,var(--gold-dark),var(--gold-glow));
+            color:#002b2b; font-weight:bold;
+            padding:6px 22px; border-radius:30px;
+            font-size:0.95rem; margin-bottom:18px; letter-spacing:1px;
+        }
+
+        .event-item {
+            display:flex; align-items:flex-start;
+            padding:13px 0; border-bottom:1px solid rgba(249,224,118,0.2);
+            font-size:15px; gap:12px; text-align:left;
+        }
+        .event-item:last-child { border:none; }
+        .time {
+            font-weight:bold; color:var(--gold-glow);
+            min-width:90px; font-size:0.95rem;
+            padding-top:3px; flex-shrink:0;
+        }
+        .event-desc { flex:1; }
+        .sub-items { margin:6px 0 0 0; padding:0; list-style:none; }
+        .sub-items li { color:rgba(255,255,255,0.8); font-size:0.88rem; padding:3px 0; }
+        .sub-items li::before { content:'◆ '; color:var(--gold-glow); font-size:0.65rem; vertical-align:middle; }
+
+        .highlight-row {
+            background:rgba(249,224,118,0.08);
+            padding:14px 10px !important;
+            margin-top:6px; border-radius:4px;
+            border-bottom:none !important;
+        }
+
+        .btn {
+            display:inline-block;
+            background:linear-gradient(135deg,var(--gold-dark),var(--gold-glow));
+            color:#002b2b !important; padding:16px 35px;
+            text-decoration:none; font-weight:bold;
+            border-radius:50px; font-size:14px; margin-top:30px;
+        }
+        .map-container { width:100%; height:280px; margin:25px 0; border:1px solid var(--gold-glow); border-radius:4px; overflow:hidden; }
+
+        #part4 {
+            background-image:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
+                url('https://i.ibb.co/DfJndRw3/ZFR-5106.jpg');
+        }
+
+        footer { background:#002323; color:white; text-align:center; padding:30px; font-size:12px; }
+
+        @media (max-width:768px) {
+            .ethereal-card { padding:50px 20px; margin:15px; }
+            .content-card-merged { padding:35px 18px; }
+            .dear-card { padding:40px 20px; }
+            .kbach-corner { width:60px; height:60px; }
+            .image-side { min-height:300px; min-width:100%; }
+            .text-side { min-width:100%; padding:40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="lang-switch">
+    <button id="kh-btn" class="lang-btn active" onclick="switchLang('kh')">KH</button>
+    <button id="en-btn" class="lang-btn" onclick="switchLang('en')">EN</button>
+</div>
+
+<!-- HERO -->
+<section id="part1" class="parallax-bg">
+    <div class="ethereal-card reveal">
+        <div class="kbach-corner tl-k"></div>
+        <div class="kbach-corner br-k"></div>
+
+        <div class="khmer" style="font-family:'Moul',serif; color:white; font-size:1.2rem; letter-spacing:2px;">សិរីសួស្តី</div>
+        <div class="english" style="letter-spacing:4px; font-size:1.1rem; text-transform:uppercase;">Greetings</div>
+
+        <h1 class="khmer" style="font-family:'Moulpali',sans-serif; color:var(--gold-glow); font-size:2rem; margin:15px 0;">សិរីមង្គលអាពាហ៍ពិពាហ៍</h1>
+        <h1 class="english" style="color:var(--gold-glow); letter-spacing:2px; font-size:1.8rem;">THE WEDDING CELEBRATION</h1>
+
+        <div>
+            <h2 class="khmer" style="font-size:3rem; margin:10px 0; font-weight:700;">
+                មុត ចិនណូ <span style="color:var(--gold-glow); font-family:'Moul'; font-size:1.5rem;">&amp;</span> រិទ្ធ ចាន់ធីតា
+            </h2>
+            <h2 class="english" style="font-size:2.8rem; font-style:italic; margin:10px 0;">Mut Chenno &amp; Rith Thyda</h2>
+        </div>
+
+        <div class="khmer" style="font-weight:300; margin-bottom:25px; font-size:1.1rem;">
+            សូមគោរពអញ្ជើញឯកឧត្តម លោកឧកញ៉ា លោក លោកស្រី<br>អ្នកនាងកញ្ញា ចូលរួមជាភ្ញៀវកិត្តិយស
+        </div>
+        <div class="english" style="font-style:italic; opacity:0.9; margin-bottom:25px; font-size:1.1rem;">
+            We cordially invite you to join our celebration as guest of honor
+        </div>
+
+        <div>
+            <div class="khmer" style="font-size:1.1rem;">
+                <strong>ថ្ងៃពុធ ៤ កើត ខែជេស្ឋ ឆ្នាំមមី អដ្ឋស័ក ២៥៧០</strong><br>
+                ២០ ឧសភា ២០២៦ វេលាម៉ោង ០៥:០០ ល្ងាច<br>
+                <span style="color:var(--gold-glow); font-weight:bold; font-size:1.3rem;">ដឹ ធើរេស ធីខេ ទួលគោក</span>
+            </div>
+            <div class="english" style="font-size:1.2rem;">
+                <strong>Wednesday, May 20th, 2026</strong><br>
+                At 05:00 PM onwards<br>
+                <span style="color:var(--gold-glow); font-weight:bold; font-size:1.4rem;">The Terrace TK, Toul Kork</span>
+            </div>
+        </div>
+
+        <div class="kbach-divider"></div>
+    </div>
+</section>
+
+<!-- AGENDA + MAP -->
+<div class="split-container" id="part2">
+    <div class="image-side"></div>
+    <div class="text-side">
+        <div class="content-card-merged reveal">
+
+            <span class="day-badge khmer">កម្មវិធីថ្ងៃទី ១</span>
+            <span class="day-badge english">DAY 1 PROGRAMME</span>
+
+            <h2 class="khmer" style="font-family:'Moul',serif; color:var(--gold-glow); font-size:1.6rem; margin:10px 0 5px;">កម្មវិធីមង្គលការ</h2>
+            <h2 class="english" style="color:var(--gold-glow); font-size:1.6rem; margin:10px 0 5px;">WEDDING AGENDA</h2>
+
+            <div class="schedule-list" style="margin-top:20px; text-align:left;">
+
+                <div class="event-item">
+                    <span class="time">06:30</span>
+                    <div class="event-desc">
+                        <span class="khmer">ជួបជុំសាច់ញ្ញាតិ</span>
+                        <span class="english">Family &amp; Guests Gathering</span>
+                    </div>
+                </div>
+
+                <div class="event-item">
+                    <span class="time">07:00</span>
+                    <div class="event-desc">
+                        <span class="khmer">ហែជំនូន</span>
+                        <span class="english">Groom's Procession</span>
+                    </div>
+                </div>
+
+                <div class="event-item">
+                    <span class="time" style="color:rgba(249,224,118,0.5);">—</span>
+                    <div class="event-desc">
+                        <span class="khmer"><strong style="color:var(--gold-glow);">និយាយជើងការ + រៀបរាប់ផ្លែឈើ ៣៦ មុខ</strong></span>
+                        <span class="english"><strong style="color:var(--gold-glow);">Engagement Declaration + Presentation of 36 Fruits</strong></span>
+                    </div>
+                </div>
+
+                <div class="event-item">
+                    <span class="time">08:00</span>
+                    <div class="event-desc">
+                        <span class="khmer">ពិធីពាក់ចិញ្ចៀន</span>
+                        <span class="english">Ring Exchange Ceremony</span>
+                    </div>
+                </div>
+
+                <div class="event-item">
+                    <span class="time">09:00</span>
+                    <div class="event-desc">
+                        <span class="khmer">ពិធីសូត្រមន្ត</span>
+                        <span class="english">Buddhist Blessing Chant</span>
+                    </div>
+                </div>
+
+                <div class="event-item">
+                    <span class="time">10:00</span>
+                    <div class="event-desc">
+                        <span class="khmer">ពិធីកាត់សក់ + ថតរូបជួបជុំគ្រួសារ</span>
+                        <span class="english">Hair-Cutting Ceremony + Family Photo Session</span>
+                    </div>
+                </div>
+
+                <div class="event-item">
+                    <span class="time">11:00</span>
+                    <div class="event-desc">
+                        <div class="khmer">
+                            <strong style="color:var(--gold-glow);">ចូលផ្ទឹម — ពិធីប្រមូល ៣</strong>
+                            <ul class="sub-items">
+                                <li>អានបើកវាំងនន</li>
+                                <li>ចងដៃ បង្វិលពិល</li>
+                                <li>បាចផ្កាស្លា</li>
+                            </ul>
+                        </div>
+                        <div class="english">
+                            <strong style="color:var(--gold-glow);">Entering Bridal Room — 3 Rituals</strong>
+                            <ul class="sub-items">
+                                <li>Opening of the Curtain</li>
+                                <li>Tying Wrists &amp; Spinning the Torch</li>
+                                <li>Scattering Betel Flowers</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-item highlight-row">
+                    <span class="time">17:30</span>
+                    <div class="event-desc">
+                        <span class="khmer"><strong>ទទួលភ្ញៀវវេលាល្ងាច — ពិធីជប់លៀង</strong></span>
+                        <span class="english"><strong>Evening Guest Reception — Dinner Banquet</strong></span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="kbach-divider" style="width:150px;"></div>
+
+            <h2 class="khmer" style="font-family:'Moul',serif; color:var(--gold-glow); font-size:1.6rem;">ទីតាំងកម្មវិធី</h2>
+            <h2 class="english" style="color:var(--gold-glow); font-size:1.6rem;">LOCATION</h2>
+
+            <p class="khmer" style="font-size:1.15rem; margin:8px 0;">ដឹ ធើរេស ធីខេ (The Terrace TK)</p>
+            <p class="english" style="font-size:1.15rem; margin:8px 0;">The Terrace TK — Toul Kork, Phnom Penh</p>
+
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3908.572852277418!2d104.8943809!3d11.5824147!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x310951121d59648d%3A0xc3972626e2555776!2sThe%20Terrace%20TK!5e0!3m2!1sen!2skh!4v1700000000000"
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+
+            <a href="https://maps.app.goo.gl/b5SndtqD8PMuQ2dM7" target="_blank" class="btn">
+                <span class="khmer">📍 មើលផែនទី Google Maps</span>
+                <span class="english">📍 VIEW ON GOOGLE MAPS</span>
+            </a>
+
+        </div>
+    </div>
+</div>
+
+<!-- THANK YOU -->
+<section id="part4" class="parallax-bg">
+    <div class="reveal" style="text-align:center; color:white; padding:100px 20px;">
+        <p class="khmer" style="font-size:1.4rem; line-height:2.5;">វត្តមានរបស់អស់លោកអ្នក<br>ជាកិត្តិយសដ៏ខ្ពង់ខ្ពស់សម្រាប់គ្រួសារយើងខ្ញុំ</p>
+        <p class="english" style="font-size:1.5rem;">Your presence is a great honor<br>for our family.</p>
+        <div class="kbach-divider"></div>
+        <h1 class="khmer" style="font-family:'Moul',serif; color:var(--gold-glow); font-size:3rem;">សូមអរគុណ</h1>
+        <h1 class="english" style="color:var(--gold-glow); font-size:3rem;">THANK YOU</h1>
+    </div>
+</section>
+
+<footer>
+    <div class="khmer">រៀបចំដោយ <a href="https://t.me/Simvannda" target="_blank" style="color:var(--gold-glow)">SIM VANNDA</a></div>
+    <div class="english">Designed by <a href="https://t.me/Simvannda" target="_blank" style="color:var(--gold-glow)">SIM VANNDA</a></div>
+</footer>
+
+<script>
+    function switchLang(lang) {
+        const khTexts = document.querySelectorAll('.khmer');
+        const enTexts = document.querySelectorAll('.english');
+        document.getElementById('kh-btn').classList.toggle('active', lang === 'kh');
+        document.getElementById('en-btn').classList.toggle('active', lang === 'en');
+        khTexts.forEach(el => el.style.display = (lang === 'kh' ? 'block' : 'none'));
+        enTexts.forEach(el => el.style.display = (lang === 'en' ? 'block' : 'none'));
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('active');
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
